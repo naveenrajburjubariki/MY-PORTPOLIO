@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 const profile = {
   name: "Naveen Burju Bariki",
@@ -11,11 +11,11 @@ const projects = [
     number: "01",
     logo: "clean",
     name: "CLEAN",
-    kind: "Featured · Solo project",
+    kind: "Featured project",
     date: "Oct 2026 — Present",
     description:
-      "A smart platform for waste management, recycling, and keeping our environment clean.",
-    tags: ["Frontend", "Backend", "AI"],
+      "A full-stack platform designed to support waste management, encourage recycling, and promote environmental responsibility.",
+    tags: ["Full-stack", "Recycling", "AI"],
     source: "https://github.com/naveenrajburjubariki/CLEAN",
     demo: "https://clean-0net.onrender.com",
   },
@@ -23,11 +23,11 @@ const projects = [
     number: "02",
     logo: "finance",
     name: "Expense Tracker",
-    kind: "Solo project",
+    kind: "Personal project",
     date: "Nov 2026",
     description:
-      "An application to manage daily expenses, income, budgets, and savings.",
-    tags: ["Frontend", "Backend"],
+      "A personal finance application for tracking income and expenses, managing budgets, and monitoring savings.",
+    tags: ["Full-stack", "Personal finance"],
     source: "https://github.com/naveenrajburjubariki",
     demo: "https://expense-tracker-1-zowu.onrender.com/",
   },
@@ -36,16 +36,59 @@ const projects = [
     logo: "health",
     name: "AAROGYA DRISHTI",
     kind: "AI · Healthcare",
-    date: "Project",
+    date: "Portfolio project",
     description:
-      "An AI-assisted oral health screening and healthcare support platform built to make early guidance more accessible.",
-    tags: ["AI / ML", "Healthcare", "Web app"],
+      "An AI-assisted oral health screening platform created to make early healthcare guidance more accessible.",
+    tags: ["AI / ML", "Healthcare", "Web application"],
     source: "https://github.com/naveenrajburjubariki",
     demo: "https://aarogya-drishti-frontend-zw6s.onrender.com",
   },
 ];
 
 const skills = ["HTML", "CSS", "JavaScript", "React.js", "Node.js", "Express.js", "MongoDB", "AI & Machine Learning"];
+
+const journeyTabs = {
+  academic: {
+    label: "Academic",
+    eyebrow: "ACADEMIC BACKGROUND",
+    title: "B.A. Tourism & Travel Management",
+    subtitle: "Government Degree College",
+    meta: "JUL 2021 — AUG 2023",
+    detail: "Andhra University · 71%",
+  },
+  skills: {
+    label: "Skills",
+    eyebrow: "MY TOOLKIT",
+    title: "Full-stack development",
+    subtitle: "Tools I use to design and build",
+    meta: "TECHNICAL SKILLS",
+    detail: "HTML, CSS, JavaScript, React.js, Node.js, Express.js, MongoDB, and AI & Machine Learning.",
+  },
+  certification: {
+    label: "Certification",
+    eyebrow: "CERTIFICATION",
+    title: "Infosys Certification",
+    subtitle: "Infosys · Certificate details can be added here",
+    meta: "01 CERTIFICATE",
+    detail: "Infosys",
+  },
+  careerzi: {
+    label: "CareerEZI",
+    eyebrow: "CAREEREZI",
+    title: "Practice makes progress.",
+    subtitle: "JavaScript",
+    meta: "03",
+    detail: "Three JavaScript problems solved and counting.",
+  },
+  fellowship: {
+    label: "Aarohan AI",
+    eyebrow: "AI FELLOWSHIP",
+    title: "AAROHAN AI Fellowship",
+    subtitle: "AI learning & fellowship program",
+    meta: "BATCH 2026",
+    detail: "Visakhapatnam · 2026",
+  },
+};
 
 function ArrowIcon({ diagonal = false }) {
   return (
@@ -108,8 +151,24 @@ function SectionHeading({ index, eyebrow, title, note }) {
 }
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [journeyTab, setJourneyTab] = useState("skills");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [formState, setFormState] = useState({ status: "idle", message: "" });
+
+  useEffect(() => {
+    document.body.classList.toggle("menu-is-open", menuOpen);
+
+    function handleEscape(event) {
+      if (event.key === "Escape") setMenuOpen(false);
+    }
+
+    window.addEventListener("keydown", handleEscape);
+    return () => {
+      document.body.classList.remove("menu-is-open");
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [menuOpen]);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -140,15 +199,50 @@ function App() {
   return (
     <div className="site-shell">
       <header className="topbar">
-        <a className="wordmark" href="#home" aria-label="Naveen home">NB<span>.</span></a>
+        <a className="wordmark" href="#home" aria-label="Naveen Burju Bariki, home">
+          <span className="wordmark-monogram" aria-hidden="true">N<span>.</span>B</span>
+          <span className="wordmark-copy">
+            <strong>Naveen Burju Bariki</strong>
+            <small>Full-stack developer</small>
+          </span>
+        </a>
         <nav className="main-nav" aria-label="Main navigation">
           <a href="#about">About</a>
+          <a href="#skills">Skills</a>
           <a href="#work">Work</a>
           <a href="#experience">Journey</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a className="availability" href="#contact"><span className="status-dot" /> Open to opportunities</a>
+        <button
+          className={`menu-toggle${menuOpen ? " is-open" : ""}`}
+          type="button"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="fullscreen-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
       </header>
+
+      <div className={`menu-overlay${menuOpen ? " is-open" : ""}`} id="fullscreen-menu" aria-hidden={!menuOpen}>
+        <div className="menu-overlay-backdrop" />
+        <nav className="menu-links" aria-label="Expanded navigation">
+          {[["01", "About", "#about"], ["02", "Skills", "#skills"], ["03", "Work", "#work"], ["04", "Journey", "#experience"], ["05", "Contact", "#contact"]].map(([number, label, href]) => (
+            <a href={href} key={label} onClick={() => setMenuOpen(false)}>
+              <span className="menu-link-number">{number}</span>
+              <span className="menu-link-label">{label}</span>
+              <ArrowIcon diagonal />
+            </a>
+          ))}
+        </nav>
+        <div className="menu-overlay-footer">
+          <span><span className="status-dot" /> Available for opportunities</span>
+          <span>Visakhapatnam, India</span>
+        </div>
+      </div>
 
       <main>
         <section className="hero" id="home">
@@ -171,13 +265,36 @@ function App() {
           <div className="hero-visual">
             <div className="portrait-frame">
               <img src="/profile-photo.jpg" alt="Naveen Burju Bariki" loading="eager" decoding="async" />
-              <div className="portrait-caption">
-                <span className="portrait-status"><span className="status-dot" /> AVAILABLE FOR OPPORTUNITIES</span>
-                <span className="portrait-name">Naveen Burju Bariki</span>
-              </div>
             </div>
-            <div className="visual-note visual-note-top">CURRENTLY BASED IN<br /><strong>VISAKHAPATNAM, INDIA</strong></div>
-            <div className="visual-note visual-note-bottom"><span>01</span> / FULL-STACK DEVELOPER</div>
+          </div>
+          <div className="hero-signature" aria-label="Naveen Burju Bariki, full-stack developer">
+            <p>FULL-STACK DEVELOPER <span>·</span> VISAKHAPATNAM, INDIA</p>
+            <span>NAVEEN BURJU BARIKI</span>
+          </div>
+          <div className="hero-side-note">AVAILABLE<br />FOR OPPORTUNITIES</div>
+        </section>
+
+        <section className="resume-section" aria-labelledby="resume-heading">
+          <div className="resume-card">
+            <div className="resume-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M9 4.5h9l6 6V27a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 8 27V6a1.5 1.5 0 0 1 1-1.5Z" />
+                <path d="M18 5v6h6M12 17h8M12 21h8M12 25h5" />
+              </svg>
+            </div>
+            <div className="resume-copy">
+              <p className="eyebrow"><span>RESUME</span> · PDF</p>
+              <h2 id="resume-heading">Experience, skills, and projects—at a glance.</h2>
+              <p>A concise overview of my technical background, education, and selected work.</p>
+            </div>
+            <div className="resume-actions">
+              <a className="button button-primary" href="/Burju_Bariki_Naveen_Resume.pdf" target="_blank" rel="noreferrer">
+                View resume <ArrowIcon diagonal />
+              </a>
+              <a className="resume-download" href="/Burju_Bariki_Naveen_Resume.pdf" download="Burju_Bariki_Naveen_Resume.pdf">
+                Download PDF <ArrowIcon />
+              </a>
+            </div>
           </div>
         </section>
 
@@ -207,14 +324,14 @@ function App() {
               <a className="text-link" href={profile.linkedIn} target="_blank" rel="noreferrer">Explore my profile <ArrowIcon diagonal /></a>
             </div>
           </div>
-          <div className="skill-band">
+          <div className="skill-band" id="skills">
             <div className="skill-band-label"><span className="eyebrow">MY TOOLKIT</span><span>Tools I use to design and build</span></div>
             <div className="skill-list">{skills.map((skill) => <span className="skill-chip" key={skill}>{skill}</span>)}</div>
           </div>
         </section>
 
         <section className="content-section work-section" id="work">
-          <SectionHeading index="02" eyebrow="SELECTED PROJECTS" title="Built to solve." note="A selection of products I’ve designed and developed — each focused on a real problem and a meaningful outcome." />
+          <SectionHeading index="02" eyebrow="SELECTED PROJECTS" title="Designed to make a difference." note="A selection of projects focused on practical challenges across sustainability, personal finance, and healthcare." />
           <div className="project-list">
             {projects.map((project) => (
               <article className="project-card" key={project.number}>
@@ -242,39 +359,36 @@ function App() {
 
         <section className="content-section journey-section" id="experience">
           <SectionHeading index="03" eyebrow="MY JOURNEY" title="Always learning. Always building." />
-          <div className="journey-grid">
-            <div className="journey-column">
-              <p className="eyebrow journey-label">EDUCATION</p>
-              <article className="timeline-card">
-                <span className="timeline-date">JUL 2021 — AUG 2023</span>
-                <h3>B.A. Tourism &amp; Travel Management</h3>
-                <p>Government Degree College</p>
-                <div className="timeline-foot"><span>Andhra University</span><span>71%</span></div>
-              </article>
-              <article className="timeline-card fellowship-card">
-                <span className="timeline-date">BATCH 2026</span>
-                <h3>AAROHAN AI Fellowship</h3>
-                <p>AI learning &amp; fellowship program</p>
-                <div className="timeline-foot"><span>Visakhapatnam</span><span>2026</span></div>
-              </article>
+          <div className="journey-tabs">
+            <div className="journey-tab-list" role="tablist" aria-label="Professional journey categories">
+              {Object.entries(journeyTabs).map(([key, tab]) => (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={journeyTab === key}
+                  className={journeyTab === key ? "is-active" : ""}
+                  onClick={() => setJourneyTab(key)}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
-            <div className="journey-column">
-              <p className="eyebrow journey-label">CERTIFICATION &amp; PRACTICE</p>
-              <article className="certificate-card">
-                <div className="certificate-icon" aria-hidden="true">✳</div>
-                <span className="timeline-date">CERTIFICATION</span>
-                <h3>Infosys Certification</h3>
-                <p>Infosys · Certificate details can be added here</p>
-                <span className="certificate-badge">01 CERTIFICATE</span>
-              </article>
-              <article className="practice-card">
-                <div className="practice-top"><span className="eyebrow">CAREEREZI</span><span className="practice-count">03</span></div>
-                <h3>Practice makes progress.</h3>
-                <p>Three JavaScript problems solved and counting.</p>
-                <div className="practice-bar"><span /></div>
-                <span className="practice-caption">JAVASCRIPT · 3 PROBLEMS SOLVED</span>
-              </article>
-            </div>
+            <article className="journey-detail-card" role="tabpanel" key={journeyTab}>
+              <div className="journey-detail-index">{String(Object.keys(journeyTabs).indexOf(journeyTab) + 1).padStart(2, "0")}</div>
+              <div className="journey-detail-copy">
+                <p className="eyebrow">{journeyTabs[journeyTab].eyebrow}</p>
+                <span className="timeline-date">{journeyTabs[journeyTab].meta}</span>
+                <h3>{journeyTabs[journeyTab].title}</h3>
+                <p className="journey-detail-subtitle">{journeyTabs[journeyTab].subtitle}</p>
+                <p className="journey-detail-description">{journeyTabs[journeyTab].detail}</p>
+              </div>
+              {journeyTab === "skills" && (
+                <div className="journey-skill-list">
+                  {skills.map((skill) => <span className="skill-chip" key={skill}>{skill}</span>)}
+                </div>
+              )}
+            </article>
           </div>
         </section>
 
@@ -306,7 +420,13 @@ function App() {
       </main>
 
       <footer className="footer">
-        <a className="wordmark" href="#home">NB<span>.</span></a>
+        <a className="wordmark" href="#home" aria-label="Naveen Burju Bariki, home">
+          <span className="wordmark-monogram" aria-hidden="true">N<span>.</span>B</span>
+          <span className="wordmark-copy">
+            <strong>Naveen Burju Bariki</strong>
+            <small>Full-stack developer</small>
+          </span>
+        </a>
         <p>Designed with intention. Built by {profile.name.split(" ")[0]}.</p>
         <span>© {new Date().getFullYear()} · VISAKHAPATNAM, IN</span>
       </footer>
