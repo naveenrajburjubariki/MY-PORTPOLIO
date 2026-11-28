@@ -50,7 +50,7 @@ a { color: inherit; text-decoration: none; }
 .eyebrow { margin: 0; color: var(--muted); font: 10px/1.5 var(--mono); letter-spacing: 1.15px; }
 .hero-label { display: flex; align-items: center; gap: 9px; color: #55778c; }
 .hero-label span, .section-heading .eyebrow span { color: var(--accent); }
-.hero h1 { margin: 25px 0 22px; color: var(--ink); font: 600 clamp(48px, 5.8vw, 76px)/1.02 var(--display); letter-spacing: -5px; }
+.hero h1 { max-width: 620px; margin: 25px 0 22px; color: var(--ink); font: 600 clamp(46px, 5.2vw, 68px)/1.05 var(--display); letter-spacing: -4.5px; }
 .hero h1 span { color: var(--accent); font-family: var(--accent-serif); font-style: italic; font-weight: 400; letter-spacing: -3px; }
 .hero-description { max-width: 460px; margin: 0; color: #536e80; font-size: 14px; line-height: 1.9; }
 .hero-description strong { color: var(--ink); font-weight: 700; }
@@ -68,9 +68,9 @@ a { color: inherit; text-decoration: none; }
 .hero-meta .status-dot { width: 6px; height: 6px; }
 
 .hero-visual { position: relative; width: min(100%, 410px); justify-self: end; padding: 25px 17px 30px 0; }
-.portrait-frame { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; background: linear-gradient(145deg, #e1e4e6, #f5f6f7); box-shadow: 0 20px 55px #27323a17; }
+.portrait-frame { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid #d7dde1; border-radius: 4px; background: linear-gradient(145deg, #e1e4e6, #f5f6f7); box-shadow: 0 20px 55px #27323a17; }
 .portrait-frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 53%, #101a16b8 100%); }
-.portrait-frame img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 32%; }
+.portrait-frame img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 22%; }
 .portrait-caption { position: absolute; right: 0; bottom: 0; left: 0; z-index: 1; display: flex; flex-direction: column; gap: 9px; padding: 24px 25px; color: #fff; }
 .portrait-status { display: flex; align-items: center; gap: 9px; color: #e3eee6; font: 8px var(--mono); letter-spacing: .9px; }
 .portrait-status .status-dot { width: 6px; height: 6px; background: #8de1a9; box-shadow: 0 0 0 4px #8de1a924; }
@@ -112,9 +112,14 @@ a { color: inherit; text-decoration: none; }
 .project-card:hover { transform: translateY(-4px); border-color: #80bfdd; box-shadow: var(--shadow); }
 .project-number { padding-top: 2px; color: var(--accent); font: 11px var(--mono); }
 .project-main { min-width: 0; }
+.project-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .project-meta { display: flex; flex-wrap: wrap; gap: 9px; color: #7a857e; font: 9px var(--mono); }
 .project-meta span + span { padding-left: 10px; border-left: 1px solid #dce2dc; }
-.project-main h3 { margin: 14px 0 8px; color: var(--ink); font: 600 23px var(--display); letter-spacing: -.7px; }
+.project-main h3 { margin: 12px 0 0; color: var(--ink); font: 600 23px var(--display); letter-spacing: -.7px; }
+.project-logo { width: 58px; height: 58px; display: grid; flex: 0 0 auto; place-items: center; border: 1px solid #d7dcdf; border-radius: 15px; color: #25885e; background: linear-gradient(145deg, #f8fff9, #e1f3e8); box-shadow: inset 0 1px #ffffffc9, 0 5px 14px #27323a0a; }
+.project-logo svg { width: 31px; height: 31px; }
+.project-logo-finance { color: #987328; border-color: #e8dfc9; background: linear-gradient(145deg, #fffdf6, #f5eedb); }
+.project-logo-health { color: #3582a3; border-color: #d3e2e8; background: linear-gradient(145deg, #f7fdff, #e0f0f4); }
 .project-main > p { max-width: 540px; margin: 0; color: #536e80; font-size: 12px; line-height: 1.75; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
 .project-tags span { padding: 6px 9px; color: #285671; background: linear-gradient(135deg, #f4fbffb8, #dff3ff99); font-size: 9px; }
@@ -191,7 +196,7 @@ a { color: inherit; text-decoration: none; }
   .hero h1 { margin-top: 22px; font-size: clamp(47px, 12vw, 66px); letter-spacing: -3.8px; }
   .hero-description { font-size: 13px; }
   .hero-visual { width: min(100% - 16px, 390px); align-self: center; margin: 8px 0 34px; padding-right: 12px; }
-  .portrait-frame { aspect-ratio: 1; }
+  .portrait-frame { aspect-ratio: 4 / 5; }
   .visual-note-bottom { left: -12px; }
   .stats-strip { grid-template-columns: repeat(2, 1fr); padding: 13px 0; }
   .stat { min-height: 68px; padding-left: 15px !important; border-right: 0; }

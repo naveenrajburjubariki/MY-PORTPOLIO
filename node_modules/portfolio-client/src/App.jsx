@@ -9,6 +9,7 @@ const profile = {
 const projects = [
   {
     number: "01",
+    logo: "clean",
     name: "CLEAN",
     kind: "Featured · Solo project",
     date: "Oct 2026 — Present",
@@ -20,6 +21,7 @@ const projects = [
   },
   {
     number: "02",
+    logo: "finance",
     name: "Expense Tracker",
     kind: "Solo project",
     date: "Nov 2026",
@@ -31,6 +33,7 @@ const projects = [
   },
   {
     number: "03",
+    logo: "health",
     name: "AAROGYA DRISHTI",
     kind: "AI · Healthcare",
     date: "Project",
@@ -56,6 +59,39 @@ function ArrowIcon({ diagonal = false }) {
     >
       <path d="M3.3 8h9.2M8.2 3.7 12.5 8l-4.3 4.3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  );
+}
+
+function ProjectLogo({ type }) {
+  const illustrations = {
+    clean: (
+      <>
+        <path d="M20 6.5c-6.2.4-10.1 3.2-10.1 7.2 0 2.4 1.8 4 4.1 4 4.1 0 6-5.3 6-11.2Z" />
+        <path d="M8.2 21c1.4-4.9 4.5-8.5 9.2-11" />
+        <path d="M6 10.1 4.4 7.3l3.2-.1M18 18.7l1.6 2.8-3.2.1" />
+      </>
+    ),
+    finance: (
+      <>
+        <rect x="4" y="7" width="16" height="13" rx="2.2" />
+        <path d="M4.5 10h15M15.5 14h4.2v3h-4.2a1.5 1.5 0 0 1 0-3Z" />
+        <path d="m8 5 4-2 4 2" />
+      </>
+    ),
+    health: (
+      <>
+        <path d="M12 5.2c-2.1-2-6.5-1.6-7.5 2-.8 2.9.9 5.7 2 8.3 1.2 2.9 1.8 5.3 3.1 5.3 1.5 0 1.3-5.2 2.4-5.2s.9 5.2 2.4 5.2c1.3 0 1.9-2.4 3.1-5.3 1.1-2.6 2.8-5.4 2-8.3-1-3.6-5.4-4-7.5-2Z" />
+        <path d="M17.5 4v5M15 6.5h5" />
+      </>
+    ),
+  };
+
+  return (
+    <span className={`project-logo project-logo-${type}`} aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        {illustrations[type]}
+      </svg>
+    </span>
   );
 }
 
@@ -117,31 +153,31 @@ function App() {
       <main>
         <section className="hero" id="home">
           <div className="hero-copy">
-            <p className="eyebrow hero-label"><span>HELLO, WORLD</span> · VISAKHAPATNAM, IN</p>
-            <h1>Building for<br />a <span>better</span> tomorrow.</h1>
+            <p className="eyebrow hero-label"><span>PORTFOLIO</span> · FULL-STACK DEVELOPER · INDIA</p>
+            <h1>Hi, I’m <span>Naveen.</span><br />I build ideas that matter.</h1>
             <p className="hero-description">
-              I’m <strong>{profile.name}</strong> — an aspiring full-stack developer
-              exploring the intersection of thoughtful web experiences and artificial intelligence.
+              <strong>Full-stack developer</strong> creating clean, responsive digital experiences
+              and exploring how AI can turn everyday problems into meaningful solutions.
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#work">Explore my work <ArrowIcon /></a>
-              <a className="text-link" href="#contact">Let’s connect <ArrowIcon diagonal /></a>
+              <a className="button button-primary" href="#work">View selected work <ArrowIcon /></a>
+              <a className="text-link" href="#contact">Start a conversation <ArrowIcon diagonal /></a>
             </div>
             <div className="hero-meta">
-              <span><span className="status-dot" /> Available for full-time roles</span>
-              <span>English · Telugu · Odia</span>
+              <span><span className="status-dot" /> Open to graduate and full-time opportunities</span>
+              <span>Based in Visakhapatnam, India</span>
             </div>
           </div>
           <div className="hero-visual">
             <div className="portrait-frame">
-              <img src="/profile-photo.jpg" alt="Naveen Burju Bariki" />
+              <img src="/profile-photo.jpg" alt="Naveen Burju Bariki" loading="eager" decoding="async" />
               <div className="portrait-caption">
                 <span className="portrait-status"><span className="status-dot" /> AVAILABLE FOR OPPORTUNITIES</span>
                 <span className="portrait-name">Naveen Burju Bariki</span>
               </div>
             </div>
-            <div className="visual-note visual-note-top">BASED IN<br /><strong>VISAKHAPATNAM, IN</strong></div>
-            <div className="visual-note visual-note-bottom"><span>01</span> / THE DEVELOPER</div>
+            <div className="visual-note visual-note-top">CURRENTLY BASED IN<br /><strong>VISAKHAPATNAM, INDIA</strong></div>
+            <div className="visual-note visual-note-bottom"><span>01</span> / FULL-STACK DEVELOPER</div>
           </div>
         </section>
 
@@ -154,38 +190,43 @@ function App() {
         </div>
 
         <section className="content-section about-section" id="about">
-          <SectionHeading index="01" eyebrow="A LITTLE ABOUT ME" title={<>Curious by nature.<br /><span>Developer by choice.</span></>} />
+          <SectionHeading index="01" eyebrow="ABOUT ME" title={<>Curious mind.<br /><span>Purposeful builder.</span></>} />
           <div className="about-grid">
-            <p className="about-lead">I like turning ideas into useful things — and learning something new every time I do.</p>
+            <p className="about-lead">I turn thoughtful ideas into simple, useful products — then improve them through every line of code.</p>
             <div className="about-detail">
               <p>
-                I’m a passionate aspiring Full Stack Developer with a growing interest in AI,
-                Machine Learning, and Web Development. I work with JavaScript across the stack,
-                from responsive interfaces to backend services and databases.
+                I’m an aspiring <strong>Full-Stack Developer</strong> with hands-on experience across JavaScript,
+                React, Node.js, Express, and MongoDB. I enjoy shaping every part of a product,
+                from the interface people see to the systems that power it.
               </p>
               <p>
-                My projects include <strong>AAROGYA DRISHTI</strong>, an AI-assisted oral health
-                screening and healthcare support platform. I enjoy solving real-world problems,
-                collaborating with others, and building technology that makes a difference.
+                I’m especially interested in <strong>AI and Machine Learning</strong>. My work includes
+                AAROGYA DRISHTI, a healthcare platform exploring AI-assisted oral health screening,
+                and CLEAN, a digital platform focused on recycling and environmental responsibility.
               </p>
-              <a className="text-link" href={profile.linkedIn} target="_blank" rel="noreferrer">More about me <ArrowIcon diagonal /></a>
+              <a className="text-link" href={profile.linkedIn} target="_blank" rel="noreferrer">Explore my profile <ArrowIcon diagonal /></a>
             </div>
           </div>
           <div className="skill-band">
-            <div className="skill-band-label"><span className="eyebrow">MY TOOLKIT</span><span>Things I’m learning & building with</span></div>
+            <div className="skill-band-label"><span className="eyebrow">MY TOOLKIT</span><span>Tools I use to design and build</span></div>
             <div className="skill-list">{skills.map((skill) => <span className="skill-chip" key={skill}>{skill}</span>)}</div>
           </div>
         </section>
 
         <section className="content-section work-section" id="work">
-          <SectionHeading index="02" eyebrow="SELECTED WORK" title="Made with purpose." note="A few things I’ve been building — each one a chance to learn, experiment, and make something useful." />
+          <SectionHeading index="02" eyebrow="SELECTED PROJECTS" title="Built to solve." note="A selection of products I’ve designed and developed — each focused on a real problem and a meaningful outcome." />
           <div className="project-list">
             {projects.map((project) => (
               <article className="project-card" key={project.number}>
                 <div className="project-number">{project.number}</div>
                 <div className="project-main">
-                  <div className="project-meta"><span>{project.kind}</span><span>{project.date}</span></div>
-                  <h3>{project.name}</h3>
+                  <div className="project-heading">
+                    <div>
+                      <div className="project-meta"><span>{project.kind}</span><span>{project.date}</span></div>
+                      <h3>{project.name}</h3>
+                    </div>
+                    <ProjectLogo type={project.logo} />
+                  </div>
                   <p>{project.description}</p>
                   <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 </div>
@@ -200,7 +241,7 @@ function App() {
         </section>
 
         <section className="content-section journey-section" id="experience">
-          <SectionHeading index="03" eyebrow="THE JOURNEY SO FAR" title="Learning is the work." />
+          <SectionHeading index="03" eyebrow="MY JOURNEY" title="Always learning. Always building." />
           <div className="journey-grid">
             <div className="journey-column">
               <p className="eyebrow journey-label">EDUCATION</p>
@@ -240,9 +281,9 @@ function App() {
         <section className="contact-section" id="contact">
           <div className="contact-intro">
             <p className="eyebrow"><span>04</span> / GET IN TOUCH</p>
-            <h2>Have a good<br />one in mind?</h2>
-            <p>I’m open to full-time opportunities, collaborations, and conversations about building things that matter.</p>
-            <a className="contact-email" href="#contact-form">Send me a message <ArrowIcon diagonal /></a>
+            <h2>Let’s build<br />something meaningful.</h2>
+            <p>I’m open to full-time roles, internships, collaborations, and conversations about ideas with the potential to create impact.</p>
+            <a className="contact-email" href="#contact-form">Share your idea <ArrowIcon diagonal /></a>
             <div className="social-links">
               <a href={profile.linkedIn} target="_blank" rel="noreferrer">LinkedIn <ArrowIcon diagonal /></a>
               <a href={profile.github} target="_blank" rel="noreferrer">GitHub <ArrowIcon diagonal /></a>
